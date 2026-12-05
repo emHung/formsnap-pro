@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "FormSnap Pro",
+  "version": "1.0.0",
+  "description": "Tự động điền biểu mẫu đa hồ sơ EN/VI, tương thích React/Vue, 1-click Capture và khóa dữ liệu cục bộ AES-256-GCM.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "contextMenus"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "FormSnap Pro — Auto Fill Form"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["core/matcher.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "fill-active-profile": {
+      "suggested_key": {
+        "default": "Alt+Shift+F"
+      },
+      "description": "Điền biểu mẫu ngay bằng hồ sơ đang chọn"
+    }
+  }
+}

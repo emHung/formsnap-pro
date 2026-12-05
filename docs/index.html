@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormSnap Pro — Auto Fill Form + SPSS + SmartPLS + Formatting APA</title>
+  <meta name="description" content="Extension Chrome/Edge tự động điền form EN/VI, khóa AES-256-GCM cục bộ, kèm pipeline xuất dữ liệu chuẩn IBM SPSS, SmartPLS 3/4 và báo cáo APA." />
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #0ea5e9;
+      --accent-2: #6366f1;
+      --success: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top center, rgba(14, 165, 233, 0.14), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 0; border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: inline-flex; align-items: center; justify-content: center; font-size: 13px;
+    }
+    nav { display: flex; gap: 18px; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    nav a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 20px; border-radius: 9px; font-weight: 700; font-size: 14px;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #0284c7); color: #fff; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .hero { text-align: center; padding: 60px 0 38px; }
+    .pill {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(14, 165, 233, 0.4);
+      color: #38bdf8; font-size: 12px; font-weight: 700; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.15; font-weight: 800; max-width: 820px; margin: 0 auto 16px; }
+    .subtitle { color: var(--muted); font-size: 17px; max-width: 700px; margin: 0 auto 28px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 36px 0; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .card h3 { font-size: 16px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .section-title { font-size: 26px; font-weight: 800; text-align: center; margin: 52px 0 10px; }
+    .section-sub { color: var(--muted); text-align: center; margin-bottom: 24px; font-size: 15px; }
+    .demo-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; max-width: 780px; margin: 0 auto;
+    }
+    .demo-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    input {
+      width: 100%; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font-size: 13px;
+    }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; margin: 0 auto 64px; }
+    .price-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .price-card.featured { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.35); }
+    .price { font-size: 32px; font-weight: 800; margin: 12px 0; }
+    .price span { font-size: 13px; color: var(--muted); font-weight: 500; }
+    ul { list-style: none; margin: 16px 0 22px; }
+    li { font-size: 14px; color: #cbd5e1; margin-bottom: 8px; padding-left: 20px; position: relative; }
+    li::before { content: "✓"; color: var(--success); position: absolute; left: 0; font-weight: 800; }
+    footer {
+      border-top: 1px solid rgba(51, 65, 85, 0.6); padding: 28px 0;
+      text-align: center; color: var(--muted); font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand"><span class="logo">FS</span> FormSnap Pro</div>
+      <nav>
+        <a href="#features">Tính năng</a>
+        <a href="#demo">Thử trực tiếp</a>
+        <a href="#pricing">Bảng giá</a>
+        <a href="https://github.com/emHung/formsnap-pro" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/emHung/formsnap-pro/releases/latest/download/formsnap-pro-v1.0.0.zip" class="btn btn-primary" style="padding: 8px 14px; font-size: 13px;">Tải v1.0.0</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill">Chrome / Edge / Brave • AES-256-GCM Local-First • SPSS + SmartPLS + APA</div>
+      <h1>Auto Fill Form trong 1 giây &amp; Xuất trọn bộ SPSS + SmartPLS + Báo cáo APA</h1>
+      <p class="subtitle">
+        Công cụ điền biểu mẫu đa hồ sơ EN/VI tương thích React/Vue, tích hợp sẵn pipeline mã hóa thang đo Likert, sinh syntax <code>.sps</code> chuẩn IBM SPSS, ma trận số SmartPLS 3/4 và bảng báo cáo APA copy thẳng vào Word.
+      </p>
+      <div class="cta-row">
+        <a href="https://github.com/emHung/formsnap-pro/releases/latest/download/formsnap-pro-v1.0.0.zip" class="btn btn-primary">Tải bản Free (.zip v1.0.0)</a>
+        <a href="#pricing" class="btn btn-secondary">Mua Pro ($9) / Đặt xử lý SPSS</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid-4">
+      <div class="card">
+        <h3>Khớp trường EN &amp; VI thông minh</h3>
+        <p>Tự nhận diện <code>name</code>, <code>id</code>, <code>autocomplete</code>, <code>placeholder</code> và <code>label</code> có dấu lẫn không dấu.</p>
+      </div>
+      <div class="card">
+        <h3>Chuẩn React / Vue / Angular</h3>
+        <p>Ghi giá trị bằng native setter kèm sự kiện <code>input</code>/<code>change</code>/<code>blur</code>, không rớt dữ liệu trên web hiện đại.</p>
+      </div>
+      <div class="card">
+        <h3>Khóa Vault AES-256-GCM</h3>
+        <p>Mã hóa toàn bộ hồ sơ cục bộ bằng PBKDF2-SHA256 (120.000 vòng) + AES-256-GCM. Không gửi dữ liệu ra ngoài.</p>
+      </div>
+      <div class="card">
+        <h3>SPSS + SmartPLS + APA</h3>
+        <p>Mã hóa Likert 1–5, tính Cronbach's Alpha, xuất <code>.csv</code> + <code>.sps</code> cho SPSS, ma trận số SmartPLS và bảng APA Times New Roman.</p>
+      </div>
+    </section>
+
+    <h2 id="demo" class="section-title">Trải nghiệm tốc độ điền Form</h2>
+    <p class="section-sub">Bấm chọn hồ sơ bên dưới để mô phỏng cách FormSnap Pro điền tức thì các trường Anh – Việt.</p>
+
+    <section class="demo-box">
+      <div class="demo-bar">
+        <strong>Biểu mẫu đăng ký &amp; khảo sát (Live Demo)</strong>
+        <div style="display:flex; gap:8px;">
+          <button id="demoPersonal" class="btn btn-primary" style="padding:7px 12px; font-size:12px;">Điền hồ sơ Cá nhân</button>
+          <button id="demoQA" class="btn btn-secondary" style="padding:7px 12px; font-size:12px;">Điền hồ sơ QA</button>
+          <button id="demoClear" class="btn btn-secondary" style="padding:7px 12px; font-size:12px;">Xóa</button>
+        </div>
+      </div>
+      <form id="demoForm" class="form-grid" onsubmit="event.preventDefault();">
+        <div><label for="ho_ten">Họ và tên</label><input id="ho_ten" name="ho_va_ten" placeholder="Nhập họ tên" /></div>
+        <div><label for="email">Work Email</label><input id="email" type="email" name="email" placeholder="you@company.com" /></div>
+        <div><label for="sdt">Số điện thoại / Zalo</label><input id="sdt" type="tel" name="so_dien_thoai" placeholder="09xx..." /></div>
+        <div><label for="company">Công ty / Đơn vị</label><input id="company" name="organization" placeholder="Tên công ty" /></div>
+        <div><label for="mst">Mã số thuế (Tax ID)</label><input id="mst" name="tax_id" placeholder="010xxxxxxx" /></div>
+        <div><label for="city">Tỉnh / Thành phố</label><input id="city" name="city" placeholder="Hồ Chí Minh / Hà Nội" /></div>
+      </form>
+    </section>
+
+    <h2 id="pricing" class="section-title">Chọn gói phù hợp — Thanh toán 1 lần</h2>
+    <p class="section-sub">Cài trực tiếp trên mọi trình duyệt Chromium hoặc đặt xử lý trọn gói dữ liệu khảo sát trong 24h.</p>
+
+    <section class="pricing-grid">
+      <div class="card price-card">
+        <div>
+          <h3>Bản Free</h3>
+          <div class="price">$0 <span>/ mãi mãi</span></div>
+          <ul>
+            <li>Tối đa 2 hồ sơ (Cá nhân + QA)</li>
+            <li>Nhận diện trường thông minh EN &amp; VI</li>
+            <li>1-Click Capture form hiện tại</li>
+            <li>Khóa Vault AES-256-GCM cục bộ</li>
+          </ul>
+        </div>
+        <a href="https://github.com/emHung/formsnap-pro/releases/latest/download/formsnap-pro-v1.0.0.zip" class="btn btn-secondary" style="width:100%;">Tải bản Free (.zip)</a>
+      </div>
+
+      <div class="card price-card featured">
+        <div>
+          <h3>FormSnap Pro (Early Bird)</h3>
+          <div class="price">$9 <span>/ trọn đời (149k VNĐ)</span></div>
+          <ul>
+            <li>Không giới hạn số lượng hồ sơ</li>
+            <li>Xuất &amp; Nhập file backup mã hóa AES-256</li>
+            <li>Trọn bộ CLI SPSS (.csv/.sps) + SmartPLS + APA</li>
+            <li>Miễn phí mọi bản cập nhật v1.x</li>
+          </ul>
+        </div>
+        <a href="https://github.com/emHung/formsnap-pro/issues/new?template=order-pro.md&title=%5BPRO+ORDER%5D+FormSnap+Pro+Lifetime" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Đặt mua mã bản quyền Pro</a>
+      </div>
+
+      <div class="card price-card">
+        <div>
+          <h3>Dịch vụ SPSS + SmartPLS + APA</h3>
+          <div class="price">$19 <span>/ bộ dữ liệu (299k VNĐ)</span></div>
+          <ul>
+            <li>Làm sạch &amp; mã hóa thang đo Likert chuẩn</li>
+            <li>Xuất file chạy sẵn IBM SPSS (.csv + .sps)</li>
+            <li>Xuất ma trận số chuẩn SmartPLS 3/4</li>
+            <li>Bàn giao bảng biểu APA dán thẳng vào Word</li>
+          </ul>
+        </div>
+        <a href="https://github.com/emHung/formsnap-pro/issues/new?template=order-spss-service.md&title=%5BSPSS%2FSMARTPLS%5D+Yeu+cau+xu+ly+du+lieu" target="_blank" rel="noopener" class="btn btn-secondary" style="width:100%;">Đặt xử lý dữ liệu (24h)</a>
+      </div>
+    </section>
+
+    <footer>
+      FormSnap Pro v1.0.0 &copy; 2026 <a href="https://github.com/emHung" style="color:#38bdf8;text-decoration:none;">Em Hưng</a> &bull; 100% Local-First Privacy Architecture
+    </footer>
+  </div>
+
+  <script>
+    const presets = {
+      personal: {
+        ho_ten: "Nguyen Minh Hung",
+        email: "hung.dev@formsnap.io",
+        sdt: "0909123456",
+        company: "EmHung Studio",
+        mst: "0318889990",
+        city: "Ho Chi Minh"
+      },
+      qa: {
+        ho_ten: "QA Automation Bot 07",
+        email: "qa+sandbox07@formsnap.io",
+        sdt: "0988000777",
+        company: "QA Regression Lab",
+        mst: "0100000007",
+        city: "Ha Noi"
+      }
+    };
+    function fillDemo(data) {
+      Object.entries(data).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.value = val;
+          el.style.borderColor = "#0ea5e9";
+          setTimeout(() => { el.style.borderColor = "#334155"; }, 700);
+        }
+      });
+    }
+    document.getElementById("demoPersonal").addEventListener("click", () => fillDemo(presets.personal));
+    document.getElementById("demoQA").addEventListener("click", () => fillDemo(presets.qa));
+    document.getElementById("demoClear").addEventListener("click", () => document.getElementById("demoForm").reset());
+  </script>
+</body>
+</html>

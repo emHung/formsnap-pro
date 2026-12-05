@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormSnap Pro</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">FS</span>
+      <div>
+        <h1>FormSnap Pro</h1>
+        <span id="planBadge" class="badge badge-free">FREE (2 Profiles)</span>
+      </div>
+    </div>
+    <button id="btnTogglePro" class="btn-ghost" title="Kích hoạt Pro">Pro</button>
+  </header>
+
+  <section id="proPanel" class="card hidden">
+    <div class="row-between">
+      <strong>Kích hoạt bản Pro trọn đời</strong>
+      <button id="btnClosePro" class="btn-icon">&times;</button>
+    </div>
+    <p class="hint">Mở khóa không giới hạn Profile + Xuất/Nhập file backup mã hóa AES-256.</p>
+    <div class="row">
+      <input id="licenseInput" type="text" placeholder="FSNAP-PRO-XXXX-XXXX-XXXX" />
+      <button id="btnActivatePro" class="btn-primary">Kích hoạt</button>
+    </div>
+    <div id="proStatus" class="status-msg"></div>
+  </section>
+
+  <section id="lockedView" class="card hidden">
+    <h2>Vault đang khóa (AES-256-GCM)</h2>
+    <p class="hint">Nhập mật khẩu để giải mã toàn bộ hồ sơ cục bộ.</p>
+    <div class="row">
+      <input id="unlockPass" type="password" placeholder="Mật khẩu mở khóa..." />
+      <button id="btnUnlock" class="btn-primary">Mở khóa</button>
+    </div>
+    <div id="unlockError" class="status-msg error"></div>
+  </section>
+
+  <main id="mainView">
+    <section class="actions-grid">
+      <button id="btnFillNow" class="btn-primary btn-lg">Điền Form ngay</button>
+      <button id="btnCaptureNow" class="btn-secondary btn-lg">Quét Form (1-Click)</button>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <label for="profileSelect" class="label-sm">Hồ sơ đang chọn</label>
+        <div class="btn-group">
+          <button id="btnNewProfile" class="btn-ghost">+ Mới</button>
+          <button id="btnDeleteProfile" class="btn-danger-ghost">Xóa</button>
+        </div>
+      </div>
+      <select id="profileSelect"></select>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <span class="label-sm">Trường dữ liệu</span>
+        <button id="btnAddField" class="btn-ghost">+ Thêm trường</button>
+      </div>
+      <div id="fieldsContainer" class="fields-list"></div>
+      <button id="btnSaveFields" class="btn-secondary full-width">Lưu thay đổi hồ sơ</button>
+    </section>
+
+    <section class="card footer-tools">
+      <div class="row">
+        <input id="lockPass" type="password" placeholder="Mật khẩu khóa Vault (AES-256)..." />
+        <button id="btnLockVault" class="btn-secondary">Khóa</button>
+      </div>
+      <div class="row-between mt-8">
+        <button id="btnExportVault" class="btn-ghost">Xuất JSON mã hóa (Pro)</button>
+        <button id="btnImportVault" class="btn-ghost">Nhập JSON (Pro)</button>
+        <input id="importFileInput" type="file" accept=".json" class="hidden" />
+      </div>
+    </section>
+
+    <div id="globalStatus" class="status-msg"></div>
+  </main>
+
+  <script src="core/vault.js"></script>
+  <script src="core/matcher.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
