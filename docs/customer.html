@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Khách Hàng — FormSnap Pro</title>
+  <style>
+    :root {
+      --bg: #070d19; --surface: #0f172a; --surface-2: #1e293b;
+      --border: #334155; --text: #f8fafc; --muted: #94a3b8;
+      --accent: #0ea5e9; --success: #22c55e; --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px 60px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid rgba(51,65,85,0.6); margin-bottom: 24px; }
+    nav { display: flex; gap: 16px; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    nav a:hover, nav a.active { color: #38bdf8; }
+    h1 { font-size: 26px; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+    h2 { font-size: 17px; margin-bottom: 10px; }
+    label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin: 10px 0 4px; text-transform: uppercase; }
+    input, select, textarea { width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font-size: 13px; }
+    textarea { min-height: 80px; resize: vertical; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border-radius: 8px; border: 1px solid transparent; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none; margin-top: 12px; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .status { margin-top: 10px; font-size: 13px; font-weight: 600; min-height: 20px; }
+    .ok { color: var(--success); }
+    .err { color: var(--danger); }
+    ol { padding-left: 18px; color: #cbd5e1; font-size: 14px; }
+    ol li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <strong style="font-size:17px;">FormSnap Pro • Customer Portal</strong>
+      <nav>
+        <a href="index.html">Trang chủ</a>
+        <a href="survey-studio.html">SPSS &amp; SmartPLS Studio</a>
+        <a href="customer.html" class="active">Cổng Khách hàng</a>
+        <a href="https://github.com/emHung/formsnap-pro" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <h1>Cổng Khách Hàng — Đặt đơn, Kiểm tra License &amp; Hỗ trợ</h1>
+    <p class="sub">Tạo mã đơn hàng tự động, kiểm tra hợp lệ mã bản quyền FormSnap Pro offline và tải phiên bản mới nhất.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Tạo đơn hàng / Yêu cầu dịch vụ</h2>
+        <label for="custName">Họ tên / Đơn vị</label>
+        <input id="custName" type="text" placeholder="Ví dụ: Nguyễn Văn A" />
+
+        <label for="custContact">Email / Zalo / Telegram nhận bàn giao</label>
+        <input id="custContact" type="text" placeholder="email@domain.com hoặc @telegram" />
+
+        <label for="custPlan">Gói đăng ký</label>
+        <select id="custPlan">
+          <option value="PRO_LIFETIME">FormSnap Pro Lifetime — $9 / 149.000đ</option>
+          <option value="SPSS_SERVICE">Dịch vụ xử lý SPSS + SmartPLS + Formatting APA (24h) — $19 / 299.000đ</option>
+          <option value="CUSTOM_AUTO">Tùy chỉnh Auto Fill Form / Automation riêng — Báo giá</option>
+        </select>
+
+        <label for="custNote">Mô tả nhanh nhu cầu / Cỡ mẫu khảo sát (nếu có)</label>
+        <textarea id="custNote" placeholder="Ví dụ: Cần key Pro hoặc xử lý bộ 200 phiếu 5 nhân tố..."></textarea>
+
+        <button id="btnCreateOrder" class="btn btn-primary" style="width:100%;">Tạo mã đơn &amp; Gửi yêu cầu ngay</button>
+        <div id="orderStatus" class="status"></div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>2. Kiểm tra mã bản quyền Pro (Offline)</h2>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:8px;">Xác thực trực tiếp trên trình duyệt xem mã bản quyền có đúng định dạng và checksum hợp lệ hay không.</p>
+          <label for="verifyKey">Mã bản quyền (License Key)</label>
+          <input id="verifyKey" type="text" placeholder="FSNAP-PRO-XXXX-XXXX-XXXX" />
+          <button id="btnVerifyKey" class="btn btn-secondary" style="width:100%;">Kiểm tra mã bản quyền</button>
+          <div id="verifyStatus" class="status"></div>
+        </div>
+
+        <div class="card">
+          <h2>3. Hướng dẫn cài đặt &amp; Kích hoạt nhanh</h2>
+          <ol>
+            <li>Tải bản phát hành mới nhất tại <a href="https://github.com/emHung/formsnap-pro/releases/latest" target="_blank" rel="noopener" style="color:#38bdf8;">GitHub Releases</a> và giải nén.</li>
+            <li>Vào <code>chrome://extensions/</code> → bật <strong>Developer mode</strong> → <strong>Load unpacked</strong> chọn thư mục vừa giải nén.</li>
+            <li>Mở Extension → bấm nút <strong>Pro</strong> góc trên phải → dán mã bản quyền để mở khóa không giới hạn.</li>
+            <li>Để chạy SPSS + SmartPLS + xuất file Word APA ngay trên web, mở <a href="survey-studio.html" style="color:#38bdf8;">Survey Studio</a>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vault.js"></script>
+  <script>
+    function genOrderId() {
+      const d = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+      const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+      return `ORD-${d}-${rand}`;
+    }
+
+    document.getElementById("btnCreateOrder").addEventListener("click", () => {
+      const name = document.getElementById("custName").value.trim();
+      const contact = document.getElementById("custContact").value.trim();
+      const planSelect = document.getElementById("custPlan");
+      const planText = planSelect.options[planSelect.selectedIndex].text;
+      const note = document.getElementById("custNote").value.trim() || "Không có ghi chú thêm";
+      const statusEl = document.getElementById("orderStatus");
+
+      if (!name || !contact) {
+        statusEl.className = "status err";
+        statusEl.textContent = "Vui lòng nhập họ tên và thông tin liên hệ nhận bàn giao.";
+        return;
+      }
+
+      const orderId = genOrderId();
+      const title = `[ORDER ${orderId}] ${planSelect.value} - ${name}`;
+      const body = [
+        `### Đơn hàng mới: \`${orderId}\``,
+        `- **Khách hàng:** ${name}`,
+        `- **Liên hệ nhận bàn giao:** ${contact}`,
+        `- **Gói dịch vụ:** ${planText}`,
+        `- **Ghi chú:** ${note}`,
+        "",
+        "*(Được tạo tự động từ FormSnap Pro Customer Portal)*"
+      ].join("\n");
+
+      const url = `https://github.com/emHung/formsnap-pro/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+      statusEl.className = "status ok";
+      statusEl.innerHTML = `Đã tạo mã đơn <strong>${orderId}</strong>. Đang mở trang gửi đơn...`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    document.getElementById("btnVerifyKey").addEventListener("click", () => {
+      const key = document.getElementById("verifyKey").value.trim().toUpperCase();
+      const out = document.getElementById("verifyStatus");
+      if (FormSnapVault.validateLicenseKey(key)) {
+        out.className = "status ok";
+        out.textContent = "Hợp lệ! Mã bản quyền FormSnap Pro chính xác và sẵn sàng kích hoạt.";
+      } else {
+        out.className = "status err";
+        out.textContent = "Mã bản quyền không hợp lệ. Vui lòng kiểm tra lại định dạng FSNAP-PRO-XXXX-XXXX-XXXX.";
+      }
+    });
+  </script>
+</body>
+</html>

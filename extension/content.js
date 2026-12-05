@@ -86,6 +86,44 @@
     }, 2400);
   }
 
+  function fillAriaChoiceGroups(profile) {
+    const matcher = globalThis.FormSnapMatcher;
+    if (!matcher || !profile || !profile.fields) return 0;
+    const groups = document.querySelectorAll('[role="radiogroup"], [role="list"]');
+    let filled = 0;
+
+    for (let i = 0; i < groups.length; i++) {
+      const group = groups[i];
+      const heading = group.closest('[role="listitem"]') || group.parentElement;
+      const labelText = heading ? (heading.innerText || "").split("\n")[0].trim() : "";
+      const desc = {
+        tag: "DIV",
+        type: "radio",
+        name: group.getAttribute("aria-label") || "",
+        id: group.id || "",
+        ariaLabel: group.getAttribute("aria-label") || "",
+        labelText
+      };
+      const matchedKey = matcher.matchFieldKey(desc, profile.fields);
+      if (!matchedKey) continue;
+
+      const targetVal = matcher.normalizeText(profile.fields[matchedKey]);
+      const options = group.querySelectorAll('[role="radio"], [role="checkbox"]');
+      for (let j = 0; j < options.length; j++) {
+        const opt = options[j];
+        const optLabel = matcher.normalizeText(opt.getAttribute("aria-label") || opt.getAttribute("data-value") || opt.innerText);
+        if (optLabel && (optLabel === targetVal || optLabel.includes(targetVal))) {
+          if (opt.getAttribute("aria-checked") !== "true") {
+            opt.click();
+          }
+          filled++;
+          break;
+        }
+      }
+    }
+    return filled;
+  }
+
   function fillPageWithProfile(profile) {
     const matcher = globalThis.FormSnapMatcher;
     if (!matcher || !profile || !profile.fields) {
@@ -110,6 +148,8 @@
         }, 900);
       }
     }
+
+    filledCount += fillAriaChoiceGroups(profile);
 
     if (filledCount > 0) {
       showToast(`FormSnap Pro: Đã điền ${filledCount} trường (${profile.name})`, false);

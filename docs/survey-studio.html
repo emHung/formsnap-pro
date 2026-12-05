@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Survey Studio — SPSS + SmartPLS + Formatting APA | FormSnap Pro</title>
+  <style>
+    :root {
+      --bg: #070d19; --surface: #0f172a; --surface-2: #1e293b;
+      --border: #334155; --text: #f8fafc; --muted: #94a3b8;
+      --accent: #0ea5e9; --success: #22c55e; --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid rgba(51,65,85,0.6); margin-bottom: 24px; }
+    nav { display: flex; gap: 16px; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    nav a:hover, nav a.active { color: #38bdf8; }
+    h1 { font-size: 26px; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 6px; text-transform: uppercase; }
+    textarea, input { width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 13px; font-family: ui-monospace, Consolas, monospace; }
+    textarea { min-height: 170px; resize: vertical; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 8px; border: 1px solid transparent; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+    .stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .stat .val { font-size: 22px; font-weight: 800; color: #38bdf8; }
+    .stat .lbl { font-size: 12px; color: var(--muted); }
+    .preview-box { background: #fff; color: #111; border-radius: 10px; padding: 18px; max-height: 460px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <strong style="font-size:17px;">FormSnap Pro • Survey Studio</strong>
+      <nav>
+        <a href="index.html">Trang chủ</a>
+        <a href="survey-studio.html" class="active">SPSS &amp; SmartPLS Studio</a>
+        <a href="customer.html">Cổng Khách hàng</a>
+        <a href="https://github.com/emHung/formsnap-pro" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <h1>Xử lý Dữ liệu Khảo sát: SPSS + SmartPLS + Formatting APA</h1>
+    <p class="sub">Chạy 100% cục bộ trên trình duyệt của bạn (không tải dữ liệu lên server). Hỗ trợ lọc phiếu rác (SD = 0), đảo ngược thang đo, tính Cronbach's Alpha &amp; Tương quan biến tổng, xuất file SPSS (<code>.csv</code> + <code>.sps</code>), SmartPLS (<code>.csv</code>) và báo cáo Word (<code>.doc</code> chuẩn APA).</p>
+
+    <div class="grid">
+      <div class="card">
+        <label for="csvInput">1. Dữ liệu khảo sát CSV (từ Google Forms / Excel)</label>
+        <input id="csvFile" type="file" accept=".csv,.txt" style="margin-bottom:8px;" />
+        <textarea id="csvInput" placeholder="Dán dữ liệu CSV vào đây hoặc chọn file CSV..."></textarea>
+        <div class="row">
+          <button id="btnLoadDemo" class="btn btn-secondary">Tải dữ liệu mẫu (N=8 có phiếu rác)</button>
+          <button id="btnRun" class="btn btn-primary">Chạy phân tích &amp; Tạo gói xuất</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <label for="schemaInput">2. Cấu hình Nhân tố, Nhân khẩu học &amp; Biến đảo ngược (JSON)</label>
+        <textarea id="schemaInput"></textarea>
+        <div class="row">
+          <input id="reportTitle" type="text" value="Báo cáo Kết quả Xử lý Dữ liệu Khảo sát (APA)" />
+        </div>
+      </div>
+    </div>
+
+    <section id="resultSection" class="card" style="display:none;">
+      <div class="row" style="justify-content:space-between; margin-top:0;">
+        <strong>3. Kết quả kiểm định &amp; Tải xuống trọn bộ</strong>
+        <div class="row" style="margin-top:0;">
+          <button id="dlSpssCsv" class="btn btn-secondary">Tải spss_data.csv</button>
+          <button id="dlSpssSps" class="btn btn-secondary">Tải spss_analysis.sps</button>
+          <button id="dlSmartPls" class="btn btn-secondary">Tải smartpls_data.csv</button>
+          <button id="dlWordDoc" class="btn btn-primary">Tải Báo cáo Word (.doc APA)</button>
+        </div>
+      </div>
+
+      <div id="statsBar" class="stats-bar"></div>
+      <div id="previewBox" class="preview-box"></div>
+    </section>
+  </div>
+
+  <script src="assets/survey-pipeline.js"></script>
+  <script>
+    const DEMO_CSV = [
+      "GioiTinh,DoTuoi,CL1,CL2,CL3,HL1,HL2,HL3",
+      "Nam,18-25,Đồng ý,Rất đồng ý,Đồng ý,4,5,4",
+      "Nữ,26-35,Rất đồng ý,Rất đồng ý,Rất đồng ý,5,5,5",
+      "Nam,26-35,Trung lập,Đồng ý,Trung lập,3,3,4",
+      "Nữ,18-25,Đồng ý,Đồng ý,Đồng ý,4,4,4",
+      "Nam,36-45,Không đồng ý,Trung lập,Không đồng ý,2,2,3",
+      "Nữ,18-25,Rất đồng ý,Đồng ý,Rất đồng ý,5,4,5",
+      "Nam,18-25,5,5,5,5,5,5",
+      "Nữ,26-35,Đồng ý,Rất đồng ý,Đồng ý,5,4,4"
+    ].join("\n");
+
+    const DEMO_SCHEMA = {
+      demographics: ["GioiTinh", "DoTuoi"],
+      constructs: {
+        CL: ["CL1", "CL2", "CL3"],
+        HL: ["HL1", "HL2", "HL3"]
+      },
+      reverseItems: [],
+      labels: {
+        GioiTinh: "Giới tính",
+        DoTuoi: "Độ tuổi",
+        CL1: "Giao diện trực quan và dễ sử dụng",
+        CL2: "Tốc độ xử lý nhanh và ổn định",
+        CL3: "Tính năng đáp ứng đúng nhu cầu",
+        HL1: "Hài lòng với trải nghiệm tổng thể",
+        HL2: "Xứng đáng với chi phí bỏ ra",
+        HL3: "Sẵn sàng giới thiệu cho người khác"
+      }
+    };
+
+    const csvInput = document.getElementById("csvInput");
+    const schemaInput = document.getElementById("schemaInput");
+    const reportTitle = document.getElementById("reportTitle");
+    const resultSection = document.getElementById("resultSection");
+    const statsBar = document.getElementById("statsBar");
+    const previewBox = document.getElementById("previewBox");
+
+    let lastOutputs = null;
+
+    function loadDemo() {
+      csvInput.value = DEMO_CSV;
+      schemaInput.value = JSON.stringify(DEMO_SCHEMA, null, 2);
+    }
+
+    document.getElementById("csvFile").addEventListener("change", async (e) => {
+      const f = e.target.files[0];
+      if (f) csvInput.value = await f.text();
+    });
+
+    function downloadText(filename, content, mime) {
+      const blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function runAnalysis() {
+      try {
+        const records = FormSnapSurvey.parseCsvText(csvInput.value);
+        if (!records.length) {
+          alert("Không đọc được dòng dữ liệu nào từ CSV.");
+          return;
+        }
+        const schema = JSON.parse(schemaInput.value || "{}");
+        const title = reportTitle.value.trim() || "Báo cáo APA";
+
+        const spssCsv = FormSnapSurvey.exportSPSSCsv(records, schema);
+        const spssSps = FormSnapSurvey.generateSPSSSyntax(schema, "spss_data.csv");
+        const smartPlsCsv = FormSnapSurvey.exportSmartPLSCsv(records, schema);
+        const summary = FormSnapSurvey.buildSummaryReport(records, schema);
+        const htmlDoc = FormSnapSurvey.formatReportHtmlAPA(summary, title);
+
+        lastOutputs = { spssCsv, spssSps, smartPlsCsv, htmlDoc };
+        const sc = summary.screening;
+        statsBar.innerHTML = `
+          <div class="stat"><div class="val">${sc.rawCount}</div><div class="lbl">Tổng phiếu gốc</div></div>
+          <div class="stat"><div class="val" style="color:#f59e0b;">${sc.removedStraightLine + sc.removedMissing}</div><div class="lbl">Phiếu rác / thiếu bị loại</div></div>
+          <div class="stat"><div class="val" style="color:#22c55e;">${sc.validCount}</div><div class="lbl">Cỡ mẫu hợp lệ (N)</div></div>
+          <div class="stat"><div class="val">${summary.reliability.length}</div><div class="lbl">Số nhân tố kiểm định</div></div>
+        `;
+        previewBox.innerHTML = htmlDoc;
+        resultSection.style.display = "block";
+      } catch (err) {
+        alert("Lỗi cấu hình hoặc dữ liệu: " + err.message);
+      }
+    }
+
+    document.getElementById("btnLoadDemo").addEventListener("click", () => { loadDemo(); runAnalysis(); });
+    document.getElementById("btnRun").addEventListener("click", runAnalysis);
+    document.getElementById("dlSpssCsv").addEventListener("click", () => lastOutputs && downloadText("spss_data.csv", lastOutputs.spssCsv, "text/csv;charset=utf-8"));
+    document.getElementById("dlSpssSps").addEventListener("click", () => lastOutputs && downloadText("spss_analysis.sps", lastOutputs.spssSps, "text/plain;charset=utf-8"));
+    document.getElementById("dlSmartPls").addEventListener("click", () => lastOutputs && downloadText("smartpls_data.csv", lastOutputs.smartPlsCsv, "text/csv;charset=utf-8"));
+    document.getElementById("dlWordDoc").addEventListener("click", () => lastOutputs && downloadText("report_apa.doc", "\uFEFF" + lastOutputs.htmlDoc, "application/msword;charset=utf-8"));
+
+    loadDemo();
+  </script>
+</body>
+</html>

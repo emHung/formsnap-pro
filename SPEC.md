@@ -64,7 +64,26 @@ ventures/formsnap-pro/
 
 ---
 
-## 5. Điểm chạm cần chủ sở hữu (`[CẦN_XÁC_NHẬN_CHỦ_SỞ_HỮU]`)
+## 5. Kết quả rà soát ngách (Niche Audit) — Lộ trình nâng cấp `v1.1.0`
+
+Áp dụng nguyên tắc kiểm tra trọn bộ chuỗi giá trị của ngách **Auto Fill Form Khảo sát + SPSS + SmartPLS + Formatting APA**, bản `v1.0.0` hiện đã xong lõi nhưng còn **4 nhóm lỗ hổng quan trọng** cần bổ sung để người dùng thực (sinh viên, học viên cao học, QA, nghiên cứu thị trường) dùng được ngay không cần biết lập trình:
+
+1. **Khâu điền Form thực chiến (Google Forms / Microsoft Forms):**
+   - Hỗ trợ chọn đáp án trên `div[role="radiogroup"]` / `div[role="radio"]` / `div[role="checkbox"]` (Google Forms không dùng `<input type="radio">` chuẩn).
+   - Chế độ điền bảng hỏi nhiều trang (tự nhận nút Tiếp/Gửi) và tách rõ trường **Nhân khẩu học** vs **Thang đo Likert**.
+2. **Khâu tiền xử lý & Làm sạch dữ liệu (Data Screening):**
+   - Hỗ trợ **đảo ngược thang đo** (reverse-coded items, vd `1↔5`, `2↔4`).
+   - Tự động phát hiện và lọc **phiếu rác (straight-lining `SD = 0`)** và phiếu thiếu dữ liệu (`Missing > 10%`), báo cáo rõ `N gốc → N hợp lệ`.
+3. **Khâu SPSS & SmartPLS chuẩn học thuật:**
+   - Tính **Corrected Item-Total Correlation (tương quan biến tổng)** và **Cronbach's Alpha if Item Deleted** cho từng biến quan sát (tự cảnh báo biến `< 0.30`).
+   - Sinh thêm lệnh `FREQUENCIES`, `COMPUTE` biến đại diện, `CORRELATIONS` (Pearson), và `REGRESSION` (kèm `COLLIN TOL` kiểm tra VIF) trong file `.sps`.
+   - Tính ma trận tương quan giữa các nhân tố và sinh hướng dẫn ánh xạ mô hình cho SmartPLS 3/4.
+4. **Khâu UI không cần CLI & Formatting Word (`.doc`):**
+   - Dựng trang web công cụ trực quan **Survey Studio (`docs/survey-studio.html`)** chạy 100% trên trình duyệt (`0đ` server): kéo-thả file CSV xuất từ Google Forms → làm sạch → tải trọn bộ SPSS + SmartPLS + file **`.doc` chuẩn APA** (có sẵn đoạn nhận xét tiếng Việt dưới mỗi bảng).
+
+---
+
+## 6. Điểm chạm cần chủ sở hữu (`[CẦN_XÁC_NHẬN_CHỦ_SỞ_HỮU]`)
 
 Để chuyển từ **Đã build** sang **Thu tiền thực**, chủ sở hữu (`Em Hưng`) cần chọn 1 trong các kênh nhận tiền sau (mất ~5 phút tạo tài khoản):
 1. **Quốc tế (nhận thẻ Visa/Master/PayPal tự động giao file + license key):** Tạo tài khoản **Gumroad** hoặc **LemonSqueezy** miễn phí (chỉ thu % khi có đơn).

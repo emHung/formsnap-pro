@@ -103,3 +103,38 @@ test("survey pipeline encodes Likert VI/EN, computes Cronbach Alpha, and exports
   const html = survey.formatReportHtmlAPA(summary, "Test Report");
   assert.ok(html.includes("Times New Roman"));
 });
+
+test("survey pipeline v1.1 handles reverse-coding, straight-lining removal, item-total, and correlation matrix", () => {
+  const schema = {
+    demographics: ["GioiTinh"],
+    constructs: {
+      CL: ["CL1", "CL2", "CL3_R"],
+      HL: ["HL1", "HL2", "HL3"]
+    },
+    reverseItems: ["CL3_R"],
+    labels: { GioiTinh: "Giới tính", CL1: "De dung", CL2: "Nhanh", CL3_R: "Kho dung (dao nguoc)" }
+  };
+
+  const records = [
+    { GioiTinh: "Nam", CL1: 5, CL2: 5, CL3_R: 1, HL1: 5, HL2: 4, HL3: 5 },
+    { GioiTinh: "Nữ",  CL1: 4, CL2: 4, CL3_R: 2, HL1: 4, HL2: 4, HL3: 4 },
+    { GioiTinh: "Nam", CL1: 3, CL2: 3, CL3_R: 3, HL1: 3, HL2: 3, HL3: 4 },
+    { GioiTinh: "Nữ",  CL1: 2, CL2: 2, CL3_R: 4, HL1: 2, HL2: 2, HL3: 2 },
+    // Straight-liner: clicked 5 on every raw item (including reversed CL3_R)
+    { GioiTinh: "Nam", CL1: 5, CL2: 5, CL3_R: 5, HL1: 5, HL2: 5, HL3: 5 }
+  ];
+
+  const summary = survey.buildSummaryReport(records, schema);
+  assert.equal(summary.screening.rawCount, 5);
+  assert.equal(summary.screening.removedStraightLine, 1);
+  assert.equal(summary.screening.validCount, 4);
+  assert.equal(summary.demographicTables.length, 1);
+  assert.ok(summary.reliability[0].items[0].correctedItemTotalCorr > 0.9);
+  assert.equal(summary.correlationMatrix.length, 2);
+
+  const sps = survey.generateSPSSSyntax(schema, "spss_data.csv");
+  assert.ok(sps.includes("FREQUENCIES"));
+  assert.ok(sps.includes("COMPUTE F_CL"));
+  assert.ok(sps.includes("CORRELATIONS"));
+  assert.ok(sps.includes("REGRESSION"));
+});

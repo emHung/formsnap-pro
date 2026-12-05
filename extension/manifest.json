@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "FormSnap Pro",
-  "version": "1.0.0",
-  "description": "Tự động điền biểu mẫu đa hồ sơ EN/VI, tương thích React/Vue, 1-click Capture và khóa dữ liệu cục bộ AES-256-GCM.",
+  "version": "1.1.0",
+  "description": "Tự động điền biểu mẫu đa hồ sơ EN/VI (hỗ trợ React/Vue & Google Forms), khóa AES-256-GCM và bộ xử lý SPSS + SmartPLS + APA.",
   "permissions": [
     "storage",
     "activeTab",
